@@ -503,6 +503,7 @@ main{ position: relative; z-index: 2; }
 
 /* ---------- Events ---------- */
 .events{ display:grid; gap: 16px; }
+.ev-stack{ display:grid; gap: 16px; align-content: start; }
 .ev-col{
   background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius);
   padding: 20px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -604,7 +605,7 @@ main{ position: relative; z-index: 2; }
   .projects{ grid-template-columns: repeat(6, 1fr); }
   .project{ grid-column: span 2; }
   .project:nth-child(4), .project:nth-child(5){ grid-column: span 3; }
-  .events{ grid-template-columns: repeat(3, 1fr); }
+  .events{ grid-template-columns: repeat(2, 1fr); align-items: start; }
   .skills{ grid-template-columns: repeat(4, 1fr); }
   .edu-grid{ grid-template-columns: 1.6fr 1fr; }
   .section{ padding-top: 96px; }
@@ -683,6 +684,7 @@ main{ position: relative; z-index: 2; }
   .project-body > p:not(.project-kind){ font-size: 9.5pt; }
   .project-kind{ font-size: 8pt; }
   .ev-col{ margin-bottom: 6px; }
+  .ev-stack{ display: block; }
   .ev-list li{ break-inside: avoid; }
   .ev-list{ gap: 3px; }
   .ev-list b{ font-size: 10pt; }
