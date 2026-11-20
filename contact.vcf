@@ -2,12 +2,15 @@ BEGIN:VCARD
 VERSION:3.0
 N:Queiroz de Faria;João Guilherme;;;
 FN:João Guilherme Queiroz de Faria
-TITLE:Electrical Engineering Student
+TITLE:Management Leader at i9UFPR · Electrical Engineering Student
 ORG:UFPR — Federal University of Paraná
 TEL;TYPE=CELL:+5541999681966
 EMAIL;TYPE=INTERNET,HOME:joaofaria0511@gmail.com
 EMAIL;TYPE=INTERNET,WORK:faria.joao@ufpr.br
+URL:https://faria4.github.io/personal-card/
 URL;TYPE=LinkedIn:https://www.linkedin.com/in/jg-faria
+URL;TYPE=Lattes:https://lattes.cnpq.br/4387722858793241
+URL;TYPE=GitHub:https://github.com/faria4
 URL;TYPE=Instagram:https://www.instagram.com/jg_faria
-NOTE:Management Leader at i9UFPR · Biomedical Engineering and Assistive Technologies Team · Athena Team
+NOTE:Electrical Engineering (UFPR) · Management Leader at i9UFPR (NPDEAS) · Innovation, startups, AI and energy
 END:VCARD
