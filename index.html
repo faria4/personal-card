@@ -1,155 +1,658 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR" data-lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>João Guilherme Queiroz de Faria — Digital Card</title>
-<meta name="description" content="Electrical Engineering Student at UFPR — Management Leader at i9UFPR, Biomedical Engineering & Assistive Technologies Team, Athena Team.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>João Guilherme Queiroz de Faria — Currículo</title>
+<meta name="description" content="Estudante de Engenharia Elétrica na UFPR e Líder de Gestão no i9UFPR. Inovação, startups, inteligência artificial e energia.">
+<meta name="theme-color" content="#081420">
 
-<!-- Open Graph -->
-<meta property="og:title" content="João Guilherme Queiroz de Faria">
-<meta property="og:description" content="Electrical Engineering Student — UFPR">
+<meta property="og:title" content="João Guilherme Queiroz de Faria — Currículo">
+<meta property="og:description" content="Engenharia Elétrica · UFPR — Inovação, startups, IA e energia.">
 <meta property="og:type" content="profile">
+<meta property="og:url" content="https://faria4.github.io/personal-card/">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23081420'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%236FB8D9'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+  (function(){var d=document.documentElement;d.classList.add('js');var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('cv-lang')}catch(e){}if(l!=='pt'&&l!=='en'){l=(navigator.language||'pt').toLowerCase().indexOf('pt')===0?'pt':'en'}d.setAttribute('data-lang',l);})();
+</script>
 </head>
 <body>
 
-<div class="trace" aria-hidden="true"></div>
+<canvas id="circuit" aria-hidden="true"></canvas>
+<div class="spotlight" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
 
-<main class="card">
+<!-- NAV -->
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Início">
+    <span class="chip-mark">JG</span>
+    <span class="brand-name">João Guilherme <b>Faria</b></span>
+  </a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#sobre"><span class="pt">Sobre</span><span class="en">About</span></a>
+    <a href="#atuacao"><span class="pt">Atuação</span><span class="en">Focus</span></a>
+    <a href="#experiencia"><span class="pt">Experiência</span><span class="en">Experience</span></a>
+    <a href="#projetos"><span class="pt">Projetos</span><span class="en">Projects</span></a>
+    <a href="#eventos"><span class="pt">Eventos</span><span class="en">Events</span></a>
+    <a href="#formacao"><span class="pt">Formação</span><span class="en">Education</span></a>
+  </nav>
+  <div class="nav-tools">
+    <button class="lang-toggle" type="button" aria-label="Mudar idioma / Change language">
+      <span class="lt-pt">PT</span><span class="lt-sep">/</span><span class="lt-en">EN</span>
+    </button>
+    <button class="pdf-btn" type="button" data-print>
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0 3-3M8 10 5 7M2.5 13.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>PDF</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
 
   <!-- HERO -->
-  <header class="hero block" data-node>
-    <svg class="node-mark" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-      <circle cx="7" cy="7" r="6" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
-      <circle cx="7" cy="7" r="2" fill="var(--accent)"/>
-    </svg>
-    <p class="eyebrow">PERSONAL CARD · REV. 2026</p>
-    <h1 class="name">João Guilherme<br>Queiroz de Faria</h1>
-    <p class="role">ELECTRICAL ENGINEERING STUDENT — UFPR</p>
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow reveal"><span class="pt">Currículo · Rev. 2026</span><span class="en">Résumé · Rev. 2026</span></p>
 
-    <svg class="schematic-flourish" viewBox="0 0 320 40" aria-hidden="true">
-      <path d="M0 20 H90" stroke="var(--line)" stroke-width="1.5" opacity="0.6"/>
-      <circle cx="98" cy="20" r="5" fill="none" stroke="var(--line)" stroke-width="1.5" opacity="0.6"/>
-      <path d="M106 20 H150" stroke="var(--line)" stroke-width="1.5" opacity="0.6"/>
-      <rect x="150" y="12" width="30" height="16" fill="none" stroke="var(--line)" stroke-width="1.5" opacity="0.6"/>
-      <path d="M180 20 H320" stroke="var(--line)" stroke-width="1.5" opacity="0.6"/>
-    </svg>
-  </header>
+      <h1 class="name reveal">
+        <span class="name-line">João Guilherme</span>
+        <span class="name-line name-accent">Queiroz de Faria</span>
+      </h1>
 
-  <!-- QUICK ACTIONS -->
-  <section class="block actions" data-node>
-    <p class="eyebrow">CONNECT</p>
+      <p class="typer reveal" aria-live="polite"><span class="typer-prompt">&gt;</span> <span class="typer-text"></span><span class="caret"></span></p>
 
-    <a class="save-contact" href="contact.vcf" download="Joao_Guilherme_Faria.vcf">
-      <span>Save contact</span>
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0 3.5-3.5M8 11 4.5 7.5M2.5 13h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="hero-lead reveal">
+        <span class="pt">Estudante de Engenharia Elétrica na <strong>UFPR</strong> e <strong>Líder de Gestão no i9UFPR</strong>, o ecossistema de inovação da universidade. Trabalho na interseção entre <strong>engenharia, startups e inteligência artificial</strong>: avalio projetos e modelos de negócio, organizo eventos de inovação e construo soluções com IA.</span>
+        <span class="en">Electrical Engineering student at <strong>UFPR</strong> and <strong>Management Leader at i9UFPR</strong>, the university's innovation ecosystem. I work where <strong>engineering, startups and artificial intelligence</strong> meet: I evaluate projects and business models, organize innovation events and build AI-powered solutions.</span>
+      </p>
+
+      <div class="status reveal">
+        <span class="pulse"></span>
+        <span class="pt">Aberto a oportunidades — estágio, P&amp;D, inovação, IA e venture</span>
+        <span class="en">Open to opportunities — internships, R&amp;D, innovation, AI and venture</span>
+      </div>
+
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary magnetic" href="contact.vcf" download="Joao_Guilherme_Faria.vcf">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0 3.5-3.5M8 11 4.5 7.5M2.5 13h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="pt">Salvar contato</span><span class="en">Save contact</span>
+        </a>
+        <a class="btn btn-ghost magnetic" href="https://wa.me/5541999681966" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 8.6c.3-.6.6-.6 1-.6h.5c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.3.6.9 1.4 1.7 2 .9.7 1.6.9 1.9 1 .2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .6-.3 1.2-.8 1.5-.5.3-1.2.4-2 .1-2.5-.9-4.6-3-5.4-5.3-.3-.8-.2-1.5.1-2Z" fill="currentColor"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/jg-faria" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10v7M7.5 7.5v.01M11.5 17v-4.5c0-1.2.8-2 2-2s2 .8 2 2V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn btn-ghost magnetic" href="mailto:joaofaria0511@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          E-mail
+        </a>
+      </div>
+
+      <ul class="hero-meta reveal">
+        <li><span class="dot"></span>Curitiba · PR · Brasil</li>
+        <li><span class="dot"></span><span class="pt">Português e inglês fluentes</span><span class="en">Fluent in Portuguese and English</span></li>
+        <li><span class="dot"></span><span class="pt">Engenharia Elétrica · UFPR (2025–2030)</span><span class="en">Electrical Engineering · UFPR (2025–2030)</span></li>
+      </ul>
+    </div>
+
+    <!-- Animated chip / schematic -->
+    <div class="hero-visual reveal" aria-hidden="true">
+      <svg viewBox="0 0 360 360" class="schematic">
+        <defs>
+          <linearGradient id="g-amber" x1="0" x2="1">
+            <stop offset="0" stop-color="#E8A33D" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#FFC66B"/>
+            <stop offset="1" stop-color="#E8A33D" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="g-core" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#E8A33D" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#E8A33D" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="traces">
+          <path d="M180 120 V40 H90 V10"/>
+          <path d="M210 120 V60 H300 V20"/>
+          <path d="M150 120 V80 H40"/>
+          <path d="M240 180 H320 V100"/>
+          <path d="M240 210 H350"/>
+          <path d="M240 150 H290 V70 H340"/>
+          <path d="M120 180 H30 V260"/>
+          <path d="M120 210 H60 V330"/>
+          <path d="M120 150 H10"/>
+          <path d="M180 240 V310 H260 V350"/>
+          <path d="M150 240 V290 H100 V350"/>
+          <path d="M210 240 V280 H330"/>
+        </g>
+        <g class="pulses">
+          <path d="M180 120 V40 H90 V10"/>
+          <path d="M240 210 H350"/>
+          <path d="M120 180 H30 V260"/>
+          <path d="M180 240 V310 H260 V350"/>
+          <path d="M210 120 V60 H300 V20"/>
+          <path d="M120 150 H10"/>
+        </g>
+        <g class="pads">
+          <circle cx="90" cy="10" r="4"/><circle cx="300" cy="20" r="4"/><circle cx="40" cy="80" r="4"/>
+          <circle cx="320" cy="100" r="4"/><circle cx="350" cy="210" r="4"/><circle cx="340" cy="70" r="4"/>
+          <circle cx="30" cy="260" r="4"/><circle cx="60" cy="330" r="4"/><circle cx="10" cy="150" r="4"/>
+          <circle cx="260" cy="350" r="4"/><circle cx="100" cy="350" r="4"/><circle cx="330" cy="280" r="4"/>
+        </g>
+        <circle cx="180" cy="180" r="120" fill="url(#g-core)" class="core-glow"/>
+        <rect x="120" y="120" width="120" height="120" rx="10" class="chip-body"/>
+        <rect x="132" y="132" width="96" height="96" rx="6" class="chip-inner"/>
+        <g class="pins">
+          <path d="M150 112v8M165 112v8M180 112v8M195 112v8M210 112v8"/>
+          <path d="M150 240v8M165 240v8M180 240v8M195 240v8M210 240v8"/>
+          <path d="M112 150h8M112 165h8M112 180h8M112 195h8M112 210h8"/>
+          <path d="M240 150h8M240 165h8M240 180h8M240 195h8M240 210h8"/>
+        </g>
+        <text x="180" y="176" class="chip-text">JG</text>
+        <text x="180" y="200" class="chip-sub">UFPR · i9</text>
+      </svg>
+    </div>
+
+    <a class="scroll-cue" href="#sobre" aria-label="Rolar">
+      <span></span>
     </a>
+  </section>
 
-    <div class="action-grid">
-      <a class="action" href="tel:+5541999681966">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <span>Call</span>
+  <!-- STATS -->
+  <section class="stats" aria-label="Números">
+    <div class="stat reveal">
+      <b class="count" data-to="4">0</b>
+      <span class="pt">eventos de inovação organizados em 2026</span>
+      <span class="en">innovation events organized in 2026</span>
+    </div>
+    <div class="stat reveal">
+      <b class="count" data-to="5">0</b>
+      <span class="pt">experiências em projetos de extensão e empresa júnior</span>
+      <span class="en">roles in outreach projects and a junior enterprise</span>
+    </div>
+    <div class="stat reveal">
+      <b class="count" data-to="30">0</b>
+      <span class="pt">telas na plataforma educativa que desenvolvi</span>
+      <span class="en">screens in the learning platform I built</span>
+    </div>
+    <div class="stat reveal">
+      <b><span class="count" data-to="1">0</span><small>/70</small></b>
+      <span class="pt">selecionados no Money Week 2026 da EQI</span>
+      <span class="en">selected for EQI's Money Week 2026</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="sobre" class="section">
+    <div class="section-head reveal">
+      <span class="sec-num">01</span>
+      <h2><span class="pt">Sobre mim</span><span class="en">About me</span></h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="console"><span class="prompt">&gt;</span> Hello, world!<span class="caret"></span></p>
+        <p class="pt">Desde pequeno sou fascinado por entender como as coisas funcionam, das máquinas ao mundo dos negócios. Isso me levou a uma formação que une <strong>engenharia, análise técnica e desenvolvimento de soluções</strong> para problemas reais.</p>
+        <p class="en">Since I was a kid I've been fascinated by how things work, from machines to the business world. That led me to an education that combines <strong>engineering, technical analysis and building solutions</strong> for real-world problems.</p>
+        <p class="pt">Meu propósito é criar ferramentas que ajudem as pessoas a alcançar todo o seu potencial. Hoje lidero a gestão do <strong>i9UFPR</strong>, onde conecto pesquisadores, empreendedores, empresas e investidores para transformar pesquisa em negócios viáveis, e uso <strong>inteligência artificial</strong> no dia a dia para pesquisar, prototipar e automatizar.</p>
+        <p class="en">My purpose is to build tools that help people reach their full potential. Today I lead management at <strong>i9UFPR</strong>, connecting researchers, entrepreneurs, companies and investors to turn research into viable ventures, and I use <strong>artificial intelligence</strong> every day to research, prototype and automate.</p>
+        <p class="pt">Tenho perfil analítico, raciocínio lógico forte e facilidade de comunicação, com experiência comercial, liderança de equipe e mentalidade orientada a <strong>venture capital</strong>.</p>
+        <p class="en">I have an analytical profile, strong logical reasoning and solid communication skills, with commercial experience, team leadership and a <strong>venture-capital mindset</strong>.</p>
+      </div>
+
+      <div class="interest-panel reveal">
+        <p class="panel-label"><span class="pt">Interesses</span><span class="en">Interests</span></p>
+        <ul class="tags">
+          <li class="tag tag-hot"><span class="pt">Inteligência Artificial</span><span class="en">Artificial Intelligence</span></li>
+          <li class="tag tag-hot"><span class="pt">Startups &amp; Venture</span><span class="en">Startups &amp; Venture</span></li>
+          <li class="tag"><span class="pt">Energia &amp; Hidrogênio verde</span><span class="en">Energy &amp; Green hydrogen</span></li>
+          <li class="tag"><span class="pt">Automação</span><span class="en">Automation</span></li>
+          <li class="tag"><span class="pt">Sistemas embarcados</span><span class="en">Embedded systems</span></li>
+          <li class="tag"><span class="pt">Desenvolvimento de produto</span><span class="en">Product development</span></li>
+          <li class="tag"><span class="pt">Mercado financeiro</span><span class="en">Financial markets</span></li>
+          <li class="tag"><span class="pt">Educação em tecnologia</span><span class="en">Tech education</span></li>
+        </ul>
+        <div class="now">
+          <p class="panel-label"><span class="pt">Agora</span><span class="en">Now</span></p>
+          <p><span class="pt">Liderando a gestão do i9UFPR, depois de organizar o Pitch Day Experience 2026 e três edições do Pint of Innovation.</span><span class="en">Leading management at i9UFPR, after organizing Pitch Day Experience 2026 and three editions of Pint of Innovation.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOCUS / WHAT I BRING -->
+  <section id="atuacao" class="section">
+    <div class="section-head reveal">
+      <span class="sec-num">02</span>
+      <h2><span class="pt">O que eu entrego</span><span class="en">What I bring</span></h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <div class="cards">
+      <article class="card glow reveal">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c3.5 2.2 5.5 5.6 5.5 9.4L15 16H9l-2.5-4.6C6.5 7.6 8.5 4.2 12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M9 16l-2.5 3.5M15 16l2.5 3.5M12 16v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3><span class="pt">Startups &amp; Venture</span><span class="en">Startups &amp; Venture</span></h3>
+        <p><span class="pt">Experiência prática no ciclo de startups dentro do ecossistema de inovação da UFPR.</span><span class="en">Hands-on experience across the startup lifecycle inside UFPR's innovation ecosystem.</span></p>
+        <ul>
+          <li><span class="pt">Avaliação de projetos e modelos de negócio</span><span class="en">Evaluating projects and business models</span></li>
+          <li><span class="pt">Planos de negócio, validação e pitch</span><span class="en">Business plans, validation and pitching</span></li>
+          <li><span class="pt">Pré-incubação e apoio a empreendedores</span><span class="en">Pre-incubation and founder support</span></li>
+          <li><span class="pt">Conexão com mentores e investidores</span><span class="en">Connecting founders with mentors and investors</span></li>
+          <li><span class="pt">Prospecção tecnológica e análise de mercado</span><span class="en">Technology scouting and market analysis</span></li>
+        </ul>
+      </article>
+
+      <article class="card glow card-featured reveal">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 14.5 12 9.5l2 5M10.7 13h2.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3><span class="pt">Inteligência Artificial aplicada</span><span class="en">Applied Artificial Intelligence</span></h3>
+        <p><span class="pt">Uso IA como ferramenta de trabalho para pesquisar, criar e automatizar — e estudo os fundamentos por trás dela.</span><span class="en">I use AI as a working tool to research, build and automate — and I study the fundamentals behind it.</span></p>
+        <ul>
+          <li><span class="pt">LLMs, engenharia de prompt e agentes de IA</span><span class="en">LLMs, prompt engineering and AI agents</span></li>
+          <li><span class="pt">Desenvolvimento assistido por IA (web e automações)</span><span class="en">AI-assisted development (web and automations)</span></li>
+          <li><span class="pt">IA generativa para conteúdo (ex.: NotebookLM)</span><span class="en">Generative AI for content (e.g. NotebookLM)</span></li>
+          <li><span class="pt">Fundamentos de Machine e Deep Learning, Python</span><span class="en">Machine and Deep Learning fundamentals, Python</span></li>
+          <li><span class="pt">Ensino de IA para crianças e iniciantes</span><span class="en">Teaching AI to kids and beginners</span></li>
+        </ul>
+      </article>
+
+      <article class="card glow reveal">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3><span class="pt">Engenharia &amp; Energia</span><span class="en">Engineering &amp; Energy</span></h3>
+        <p><span class="pt">Base técnica em Engenharia Elétrica, com foco em energia, eletrônica e prototipagem.</span><span class="en">Technical foundation in Electrical Engineering, focused on energy, electronics and prototyping.</span></p>
+        <ul>
+          <li><span class="pt">Prototipagem com ESP32 e C++</span><span class="en">Prototyping with ESP32 and C++</span></li>
+          <li><span class="pt">Eletrônica, instrumentação e bancada</span><span class="en">Electronics, instrumentation and lab work</span></li>
+          <li><span class="pt">Eficiência energética e hidrogênio de baixa emissão</span><span class="en">Energy efficiency and low-carbon hydrogen</span></li>
+          <li><span class="pt">Sistemas de potência e automação predial (visitas técnicas)</span><span class="en">Power systems and building automation (technical visits)</span></li>
+        </ul>
+      </article>
+
+      <article class="card glow reveal">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 18V8l8-5 8 5v10" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 21v-6a4 4 0 0 1 8 0v6" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9.5" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <h3><span class="pt">Liderança, Comercial &amp; Comunicação</span><span class="en">Leadership, Sales &amp; Communication</span></h3>
+        <p><span class="pt">Gestão de equipe, relacionamento com clientes e comunicação com públicos diversos.</span><span class="en">Team management, client relations and communicating with diverse audiences.</span></p>
+        <ul>
+          <li><span class="pt">Gestão de processos e reuniões de liderança</span><span class="en">Process management and leadership meetings</span></li>
+          <li><span class="pt">Prospecção, propostas e negociação de contratos</span><span class="en">Prospecting, proposals and contract negotiation</span></li>
+          <li><span class="pt">Organização de eventos e parcerias</span><span class="en">Event organization and partnerships</span></li>
+          <li><span class="pt">Entrevistas (Podcast Experience) e aulas</span><span class="en">Interviews (Podcast Experience) and teaching</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experiencia" class="section">
+    <div class="section-head reveal">
+      <span class="sec-num">03</span>
+      <h2><span class="pt">Experiência</span><span class="en">Experience</span></h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <ol class="timeline">
+      <li class="tl-item tl-current reveal">
+        <span class="tl-node"></span>
+        <div class="tl-card glow">
+          <div class="tl-top">
+            <span class="tl-date"><span class="pt">mai 2026 — atual</span><span class="en">May 2026 — present</span></span>
+            <span class="badge badge-live"><span class="pulse"></span><span class="pt">Atual</span><span class="en">Current</span></span>
+          </div>
+          <h3><span class="pt">Líder de Gestão</span><span class="en">Management Leader</span></h3>
+          <p class="tl-org"><span class="pt">i9UFPR — Ecossistema de Inovação da UFPR · NPDEAS</span><span class="en">i9UFPR — UFPR Innovation Ecosystem · NPDEAS</span></p>
+          <p><span class="pt">Lidero a gestão do i9UFPR, braço de inovação e empreendedorismo do Núcleo de Pesquisa e Desenvolvimento de Energia Autossustentável (NPDEAS), que conecta pesquisadores, empreendedores, investidores e empresas para transformar ideias e pesquisas em negócios.</span><span class="en">I lead management at i9UFPR, the innovation and entrepreneurship arm of UFPR's Self-Sustainable Energy R&amp;D Center (NPDEAS), which connects researchers, entrepreneurs, investors and companies to turn ideas and research into ventures.</span></p>
+          <ul>
+            <li><span class="pt">Organização de processos, tomada de decisão e coordenação da equipe de gestão.</span><span class="en">Organizing processes, making decisions and coordinating the management team.</span></li>
+            <li><span class="pt">Identificação de oportunidades, avaliação de projetos e modelos de negócio, apoio a empreendedores na metodologia Iniciativa Startup Experience e na pré-incubação.</span><span class="en">Spotting opportunities, evaluating projects and business models, and supporting founders through the Startup Experience methodology and pre-incubation.</span></li>
+            <li><span class="pt">Organização do <strong>Pitch Day Experience 2026</strong>, do planejamento à execução, e das <strong>três edições de 2026 do Pint of Innovation</strong>.</span><span class="en">Organized <strong>Pitch Day Experience 2026</strong>, from planning to execution, and <strong>all three 2026 editions of Pint of Innovation</strong>.</span></li>
+            <li><span class="pt">Entrevistador do <strong>Podcast Experience</strong>, com pesquisadores, professores e empreendedores.</span><span class="en">Interviewer for the <strong>Podcast Experience</strong>, talking with researchers, professors and founders.</span></li>
+            <li><span class="pt">Gestão no projeto de extensão Talento sem Fronteiras.</span><span class="en">Management role in the Talento sem Fronteiras outreach project.</span></li>
+          </ul>
+          <ul class="mini-tags"><li>Venture</li><li>Business models</li><li>Pitch</li><li>Event management</li><li>Leadership</li></ul>
+        </div>
+      </li>
+
+      <li class="tl-item reveal">
+        <span class="tl-node"></span>
+        <div class="tl-card glow">
+          <div class="tl-top"><span class="tl-date"><span class="pt">jul 2026 — nov 2026</span><span class="en">Jul 2026 — Nov 2026</span></span></div>
+          <h3><span class="pt">Membro — Prospecção Tecnológica</span><span class="en">Member — Technology Scouting</span></h3>
+          <p class="tl-org"><span class="pt">Extensão em Engenharia Biomédica e Tecnologias Assistivas · UFPR</span><span class="en">Biomedical Engineering &amp; Assistive Technologies Outreach · UFPR</span></p>
+          <p><span class="pt">Projeto de prospecção tecnológica com os cursos de Odontologia e Educação Física da UFPR para identificar oportunidades de novas tecnologias e protótipos.</span><span class="en">Technology scouting project with UFPR's Dentistry and Physical Education programs to identify opportunities for new technologies and prototypes.</span></p>
+          <ul>
+            <li><span class="pt">Mapeamento institucional: lideranças, docentes, laboratórios, clínicas e projetos.</span><span class="en">Institutional mapping: leadership, faculty, labs, clinics and projects.</span></li>
+            <li><span class="pt">Benchmarks de odontologia digital (scanners intraorais, impressão 3D, diagnóstico com IA) e tecnologia esportiva (wearables, biomecânica).</span><span class="en">Benchmarks in digital dentistry (intraoral scanners, 3D printing, AI diagnostics) and sports tech (wearables, biomechanics).</span></li>
+            <li><span class="pt">Análise de concorrentes e lacunas de mercado, com propostas de inovação incrementais e de alto risco/alto potencial.</span><span class="en">Competitor and market-gap analysis, with innovation proposals from incremental to high-risk/high-upside.</span></li>
+            <li><span class="pt">Roteiro de prospecção, guias de entrevista, validação de hipóteses e apresentação dos resultados.</span><span class="en">Scouting roadmap, interview guides, hypothesis validation and presentation of findings.</span></li>
+          </ul>
+          <ul class="mini-tags"><li>HealthTech</li><li>Market research</li><li>Discovery</li></ul>
+        </div>
+      </li>
+
+      <li class="tl-item reveal">
+        <span class="tl-node"></span>
+        <div class="tl-card glow">
+          <div class="tl-top"><span class="tl-date"><span class="pt">jan 2026 — nov 2026</span><span class="en">Jan 2026 — Nov 2026</span></span></div>
+          <h3><span class="pt">Professor e Desenvolvedor</span><span class="en">Instructor &amp; Developer</span></h3>
+          <p class="tl-org">ATHENA UFPR · <span class="pt">Projeto de extensão</span><span class="en">Outreach project</span></p>
+          <p><span class="pt">Projeto que leva educação em tecnologia a estudantes da educação básica. Atuei de ponta a ponta, da negociação com escolas à sala de aula.</span><span class="en">Project bringing technology education to K-12 students. I worked end to end, from negotiating with schools to teaching in the classroom.</span></p>
+          <ul>
+            <li><span class="pt">Negociação de parcerias com escolas.</span><span class="en">Negotiated partnerships with schools.</span></li>
+            <li><span class="pt">Planejamento e execução do <strong>Scratch Day</strong>, oficina de programação para crianças de ~10 anos.</span><span class="en">Planned and ran <strong>Scratch Day</strong>, a programming workshop for ~10-year-olds.</span></li>
+            <li><span class="pt">Desenvolvimento de uma <strong>plataforma web interativa de 30 telas</strong> (HTML, CSS, JS) com jogo de aquecimento, missões, quiz, construção de um Pong, certificado e menu do professor.</span><span class="en">Built a <strong>30-screen interactive web platform</strong> (HTML, CSS, JS) with a warm-up game, missions, quiz, a Pong build, certificate and teacher menu.</span></li>
+            <li><span class="pt">Aulas sobre programação, inteligência artificial e o futuro da tecnologia em escola estadual.</span><span class="en">Taught programming, AI and the future of technology at a public school.</span></li>
+          </ul>
+          <ul class="mini-tags"><li>EdTech</li><li>JavaScript</li><li>Teaching</li></ul>
+        </div>
+      </li>
+
+      <li class="tl-item reveal">
+        <span class="tl-node"></span>
+        <div class="tl-card glow">
+          <div class="tl-top"><span class="tl-date"><span class="pt">ago 2025 — jul 2026</span><span class="en">Aug 2025 — Jul 2026</span></span></div>
+          <h3><span class="pt">Comercial (Trainee → Membro)</span><span class="en">Sales (Trainee → Member)</span></h3>
+          <p class="tl-org">EMJEL — <span class="pt">Empresa Júnior de Engenharia Elétrica da UFPR</span><span class="en">UFPR Electrical Engineering Junior Enterprise</span></p>
+          <p><span class="pt">Ponte entre o mercado e a equipe técnica de uma empresa júnior que presta serviços de engenharia: projetos elétricos, automação, sistemas embarcados e eficiência energética.</span><span class="en">Bridge between the market and the technical team of a junior enterprise delivering engineering services: electrical design, automation, embedded systems and energy efficiency.</span></p>
+          <ul>
+            <li><span class="pt">Prospecção de clientes e geração de oportunidades de negócio.</span><span class="en">Client prospecting and business development.</span></li>
+            <li><span class="pt">Reuniões de diagnóstico, propostas comerciais e orçamentos com o time técnico.</span><span class="en">Discovery meetings, commercial proposals and quotes with the technical team.</span></li>
+            <li><span class="pt">Negociação e fechamento de contratos; relacionamento pós-projeto.</span><span class="en">Negotiating and closing contracts; post-project client relations.</span></li>
+            <li><span class="pt">Apoio ao marketing e visitas técnicas (Arena da Baixada).</span><span class="en">Marketing support and technical visits (Arena da Baixada stadium).</span></li>
+          </ul>
+          <ul class="mini-tags"><li>B2B Sales</li><li>Negotiation</li><li>Business strategy</li></ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projetos" class="section">
+    <div class="section-head reveal">
+      <span class="sec-num">04</span>
+      <h2><span class="pt">Projetos</span><span class="en">Projects</span></h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <div class="projects">
+      <a class="project tilt reveal" href="https://faria4.github.io/scratch-day/" target="_blank" rel="noopener">
+        <div class="project-screen screen-scratch" aria-hidden="true">
+          <span class="blk b1">S</span><span class="blk b2">c</span><span class="blk b3">r</span><span class="blk b4">a</span><span class="blk b5">t</span><span class="blk b6">c</span><span class="blk b7">h</span>
+          <span class="pong"><i></i><i></i><b></b></span>
+        </div>
+        <div class="project-body">
+          <p class="project-kind">EdTech · Web</p>
+          <h3>Scratch Day UFPR</h3>
+          <p><span class="pt">Plataforma interativa de 30 telas que leva a criança do primeiro bloco de código até um jogo Pong, com quiz, caça ao bug e certificado.</span><span class="en">30-screen interactive platform that takes kids from their first code block to a Pong game, with quiz, bug hunt and certificate.</span></p>
+          <span class="project-link"><span class="pt">Abrir plataforma</span><span class="en">Open platform</span> →</span>
+        </div>
       </a>
-      <a class="action" href="https://wa.me/5541999681966" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 8.8c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .5.4.2.5.7 1.7.7 1.8.1.1.1.3 0 .4-.1.2-.1.3-.3.4-.1.2-.3.3-.4.5-.1.1-.3.3-.1.6.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.7 1.6.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.8.3.1.5.2.5.3.1.4.1.8-.1 1.2-.2.5-1.1 1-1.6 1.1-.4.1-.9.1-1.5-.1-.3-.1-.8-.3-1.4-.5-2.4-1-4-3.1-4.1-3.3-.1-.2-1-1.3-1-2.5 0-1.2.6-1.8.8-2Z" fill="currentColor"/></svg>
-        <span>WhatsApp</span>
+
+      <a class="project tilt reveal" href="https://faria4.github.io/biblioteca-audio/" target="_blank" rel="noopener">
+        <div class="project-screen screen-audio" aria-hidden="true">
+          <span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="ai-chip">AI</span>
+        </div>
+        <div class="project-body">
+          <p class="project-kind"><span class="pt">IA generativa · Web</span><span class="en">Generative AI · Web</span></p>
+          <h3><span class="pt">Biblioteca em Áudio</span><span class="en">Audio Library</span></h3>
+          <p><span class="pt">Podcasts em português gerados com IA (NotebookLM) a partir de livros de negócios, estratégia e ciência, num site com player e progresso salvo.</span><span class="en">AI-generated Portuguese podcasts (NotebookLM) from business, strategy and science books, served on a site with a player and saved progress.</span></p>
+          <span class="project-link"><span class="pt">Ouvir</span><span class="en">Listen</span> →</span>
+        </div>
       </a>
-      <a class="action" href="mailto:joaofaria0511@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <span>Personal email</span>
-      </a>
-      <a class="action" href="mailto:faria.joao@ufpr.br">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V8l8-4 8 4v13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 21v-6h6v6M9 12h.01M15 12h.01M9 9h.01M15 9h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        <span>UFPR email</span>
-      </a>
-      <a class="action" href="https://www.linkedin.com/in/jg-faria" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="M7.5 10v7M7.5 7.5v.01M11.5 17v-4.5c0-1.2.8-2 2-2s2 .8 2 2V17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>LinkedIn</span>
-      </a>
-      <a class="action" href="https://www.instagram.com/jg_faria" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
-        <span>Instagram</span>
+
+      <div class="project tilt reveal">
+        <div class="project-screen screen-scout" aria-hidden="true">
+          <span class="radar"><i></i></span>
+          <span class="blip p1"></span><span class="blip p2"></span><span class="blip p3"></span>
+        </div>
+        <div class="project-body">
+          <p class="project-kind"><span class="pt">Inovação · Pesquisa de mercado</span><span class="en">Innovation · Market research</span></p>
+          <h3><span class="pt">Prospecção Tecnológica UFPR</span><span class="en">UFPR Technology Scouting</span></h3>
+          <p><span class="pt">Estudo de oportunidades em odontologia digital e tecnologia esportiva, com análise de mercado, roteiro de entrevistas e propostas de produto.</span><span class="en">Opportunity study in digital dentistry and sports tech, with market analysis, interview roadmap and product proposals.</span></p>
+        </div>
+      </div>
+
+      <div class="project tilt reveal">
+        <div class="project-screen screen-hw" aria-hidden="true">
+          <span class="sine"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 30 Q 12.5 0 25 30 T 50 30 T 75 30 T 100 30 T 125 30 T 150 30 T 175 30 T 200 30"/></svg></span>
+          <span class="esp">ESP32</span>
+        </div>
+        <div class="project-body">
+          <p class="project-kind">Hardware · <span class="pt">Em desenvolvimento</span><span class="en">In progress</span></p>
+          <h3><span class="pt">Wearable vibroacústico</span><span class="en">Vibroacoustic wearable</span></h3>
+          <p><span class="pt">Protótipo de pulseira que usa vibração em baixa frequência para relaxamento: ESP32, amplificador I²S e atuador de ressonância, com controle de frequência e amplitude.</span><span class="en">Wristband prototype using low-frequency vibration for relaxation: ESP32, I²S amplifier and resonance actuator, with frequency and amplitude control.</span></p>
+        </div>
+      </div>
+
+      <a class="project tilt reveal" href="https://github.com/faria4/personal-card" target="_blank" rel="noopener">
+        <div class="project-screen screen-code" aria-hidden="true">
+          <pre><span class="c1">&lt;section</span> <span class="c2">id</span>=<span class="c3">"cv"</span><span class="c1">&gt;</span>
+  <span class="c4">// circuit.js</span>
+  pulse.<span class="c2">flow</span>();
+<span class="c1">&lt;/section&gt;</span></pre>
+        </div>
+        <div class="project-body">
+          <p class="project-kind">Web · <span class="pt">Este site</span><span class="en">This site</span></p>
+          <h3><span class="pt">Currículo Virtual</span><span class="en">Virtual Résumé</span></h3>
+          <p><span class="pt">Cartão de visita e currículo em uma página, ligado a um QR Code, com fundo de circuito animado, PT/EN e versão em PDF.</span><span class="en">Business card and résumé in one page, linked to a QR code, with an animated circuit background, PT/EN and a PDF version.</span></p>
+          <span class="project-link"><span class="pt">Ver código</span><span class="en">View code</span> →</span>
+        </div>
       </a>
     </div>
   </section>
 
-  <!-- ACTIVE MODULES -->
-  <section class="block modules" data-node>
-    <p class="eyebrow">ACTIVE MODULES</p>
-    <ul class="module-list">
-      <li class="module">
-        <span class="module-node"></span>
-        <div>
-          <p class="module-role">Management Leader</p>
-          <p class="module-org">i9UFPR</p>
-        </div>
-      </li>
-      <li class="module">
-        <span class="module-node"></span>
-        <div>
-          <p class="module-role">Member</p>
-          <p class="module-org">Biomedical Engineering and Assistive Technologies Team</p>
-        </div>
-      </li>
-      <li class="module">
-        <span class="module-node"></span>
-        <div>
-          <p class="module-role">Member</p>
-          <p class="module-org">Athena Team</p>
-        </div>
-      </li>
-    </ul>
-  </section>
+  <!-- EVENTS -->
+  <section id="eventos" class="section">
+    <div class="section-head reveal">
+      <span class="sec-num">05</span>
+      <h2><span class="pt">Eventos &amp; Destaques</span><span class="en">Events &amp; Highlights</span></h2>
+      <span class="sec-line"></span>
+    </div>
 
-  <!-- PROFILE -->
-  <section class="block profile" data-node>
-    <p class="eyebrow">PROFILE</p>
-    <p class="console-line"><span class="prompt">&gt;</span> Hello, world!<span class="cursor"></span></p>
-    <div class="profile-text">
-      <p>My name is João Guilherme Queiroz de Faria, and I am an Electrical Engineering student at UFPR — Federal University of Paraná. Since childhood, I have always been fascinated by understanding how things work, from machines to the business world, which directed my education toward areas that combine engineering, technical analysis, and the development of solutions for real-world problems.</p>
-      <p>My purpose is to create tools that empower people to reach their full potential, overcome challenges, and become the best version of themselves. I have professional interests in topics related to artificial intelligence, methods of energy generation, storage and utilization, automation, product development, and interdisciplinary applications between engineering and business.</p>
-      <p>Throughout my career, I have participated in several projects and activities involving team leadership and the development of solutions aimed at solving technical and strategic challenges.</p>
-      <p>This includes my current role at i9UFPR, UFPR’s innovation and entrepreneurship ecosystem. There, I manage an ecosystem that connects researchers, entrepreneurs, investors, companies, and other stakeholders to foster innovation and transform ideas and research into viable ventures. My work involves identifying opportunities, evaluating projects and business models, supporting entrepreneurs in developing their ideas, coordinating initiatives, and helping build connections between startups and potential partners, mentors, and investors. These experiences allowed me to develop an entrepreneurial and venture capital-oriented mindset: understanding problems and market opportunities, assessing the feasibility and potential of new ventures.</p>
-      <p>I am also a member of a biomedical engineering team, where I collaborate with researchers and health professionals from different fields to develop innovative technologies and solutions for real-world healthcare challenges.</p>
-      <p>In the past, I also gained experience in the commercial area through a junior enterprise, which made me fall in love with the business world. It gave me the opportunity to work directly with clients, understand their needs, develop solutions, and contribute to the generation of business opportunities.</p>
-      <p>I possess an analytical profile, strong logical reasoning skills, and a continuous interest in multidisciplinary learning, constantly seeking to deepen my technical and strategic knowledge in areas related to engineering, technology, and innovation.</p>
+    <div class="events">
+      <div class="ev-col reveal">
+        <p class="panel-label"><span class="pt">Organizei</span><span class="en">Organized</span></p>
+        <ul class="ev-list">
+          <li><b>Pitch Day Experience 2026</b><span><span class="pt">Principal evento do i9UFPR · palestras, pitches de startups, trilhas e podcast · nov 2026</span><span class="en">i9UFPR's flagship event · talks, startup pitches, tracks and podcast · Nov 2026</span></span></li>
+          <li><b>Pint of Innovation · 3 <span class="pt">edições</span><span class="en">editions</span></b><span><span class="pt">Palestras sobre inovação e pitches de startups · ago, set e out 2026</span><span class="en">Innovation talks and startup pitches · Aug, Sep and Oct 2026</span></span></li>
+          <li><b>Podcast Experience</b><span><span class="pt">Entrevistador · histórias de pesquisadores e empreendedores</span><span class="en">Interviewer · stories from researchers and founders</span></span></li>
+          <li><b>Scratch Day</b><span><span class="pt">Oficina de programação e IA para o ensino fundamental</span><span class="en">Programming and AI workshop for middle-school students</span></span></li>
+        </ul>
+      </div>
+      <div class="ev-col reveal">
+        <p class="panel-label"><span class="pt">Participei</span><span class="en">Attended</span></p>
+        <ul class="ev-list">
+          <li class="ev-star"><b>Money Week 2026 · EQI Investimentos</b><span><span class="pt">Um dos 70 selecionados · mercado financeiro, liderança e carreira · Balneário Camboriú</span><span class="en">One of 70 selected · financial markets, leadership and career · Balneário Camboriú</span></span></li>
+          <li><b>Smart Energy 2026</b><span><span class="pt">Fórum de eficiência energética do Paraná</span><span class="en">Paraná's energy-efficiency forum</span></span></li>
+          <li><b><span class="pt">1º Seminário Brasileiro do Hidrogênio + Hackathon</span><span class="en">1st Brazilian Hydrogen Seminar + Hackathon</span></b><span>UFPR · <span class="pt">competidor no Hackathon Hidrogênio Brasil</span><span class="en">competitor at the Hackathon Hidrogênio Brasil</span></span></li>
+          <li><b>I.A. Experience 2026</b><span><span class="pt">Imersão em IA · agentes e segurança de dados com a Microsoft</span><span class="en">AI immersion · agents and data security with Microsoft</span></span></li>
+          <li><b>Expo Indústria 2026</b><span><span class="pt">Com o IEEE Student Branch UFPR · robótica, laser, sensores, visão computacional</span><span class="en">With IEEE Student Branch UFPR · robotics, laser, sensors, computer vision</span></span></li>
+        </ul>
+      </div>
+      <div class="ev-col reveal">
+        <p class="panel-label"><span class="pt">Visitas técnicas</span><span class="en">Technical visits</span></p>
+        <ul class="ev-list">
+          <li><b>Itaipu Binacional</b><span><span class="pt">Geradores, transformadores e transmissão na maior hidrelétrica do país</span><span class="en">Generators, transformers and transmission at Brazil's largest hydro plant</span></span></li>
+          <li><b>Arena da Baixada</b><span><span class="pt">Teto retrátil, 308 projetores LED, geradores, UPS e automação predial</span><span class="en">Retractable roof, 308 LED floodlights, generators, UPS and building automation</span></span></li>
+          <li><b>ParkShopping Barigüi · Multiplan</b><span><span class="pt">Cabine primária, chillers, geradores e centrais de comando</span><span class="en">Primary substation, chillers, generators and control rooms</span></span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- LANGUAGES -->
-  <section class="block languages" data-node>
-    <p class="eyebrow">LANGUAGES</p>
-    <ul class="lang-list">
-      <li class="lang">
-        <div class="lang-head"><span>Portuguese</span><span class="lang-level">Bilingual</span></div>
-        <div class="signal"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-      </li>
-      <li class="lang">
-        <div class="lang-head"><span>English</span><span class="lang-level">Bilingual</span></div>
-        <div class="signal"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-      </li>
-      <li class="lang">
-        <div class="lang-head"><span>Spanish</span><span class="lang-level">Limited</span></div>
-        <div class="signal"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-      </li>
-    </ul>
+  <!-- SKILLS -->
+  <section id="habilidades" class="section">
+    <div class="section-head reveal">
+      <span class="sec-num">06</span>
+      <h2><span class="pt">Habilidades</span><span class="en">Skills</span></h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <div class="skills">
+      <div class="skill-group reveal">
+        <h3><span class="sg-dot"></span><span class="pt">IA &amp; Dados</span><span class="en">AI &amp; Data</span></h3>
+        <ul class="tags">
+          <li class="tag">LLMs</li><li class="tag">Prompt Engineering</li><li class="tag"><span class="pt">Agentes de IA</span><span class="en">AI agents</span></li><li class="tag">GenAI</li><li class="tag">NotebookLM</li><li class="tag">Machine Learning</li><li class="tag">Deep Learning</li><li class="tag">Python</li><li class="tag">Vibe coding</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3><span class="sg-dot"></span><span class="pt">Negócios &amp; Inovação</span><span class="en">Business &amp; Innovation</span></h3>
+        <ul class="tags">
+          <li class="tag"><span class="pt">Modelos de negócio</span><span class="en">Business models</span></li><li class="tag"><span class="pt">Plano de negócios</span><span class="en">Business plans</span></li><li class="tag"><span class="pt">Pré-incubação</span><span class="en">Pre-incubation</span></li><li class="tag">Pitch</li><li class="tag"><span class="pt">Pesquisa de mercado</span><span class="en">Market research</span></li><li class="tag"><span class="pt">Prospecção tecnológica</span><span class="en">Tech scouting</span></li><li class="tag"><span class="pt">Estratégia</span><span class="en">Business strategy</span></li><li class="tag"><span class="pt">Vendas B2B</span><span class="en">B2B sales</span></li><li class="tag"><span class="pt">Marketing digital</span><span class="en">Digital marketing</span></li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3><span class="sg-dot"></span><span class="pt">Engenharia &amp; Código</span><span class="en">Engineering &amp; Code</span></h3>
+        <ul class="tags">
+          <li class="tag">ESP32</li><li class="tag">C++</li><li class="tag">Arduino IDE</li><li class="tag"><span class="pt">Eletrônica</span><span class="en">Electronics</span></li><li class="tag"><span class="pt">Osciloscópio e gerador de funções</span><span class="en">Oscilloscope &amp; function generator</span></li><li class="tag">HTML · CSS · JavaScript</li><li class="tag">Git · GitHub Pages</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3><span class="sg-dot"></span><span class="pt">Pessoas</span><span class="en">People</span></h3>
+        <ul class="tags">
+          <li class="tag"><span class="pt">Liderança</span><span class="en">Leadership</span></li><li class="tag"><span class="pt">Comunicação</span><span class="en">Communication</span></li><li class="tag"><span class="pt">Negociação</span><span class="en">Negotiation</span></li><li class="tag"><span class="pt">Trabalho em equipe</span><span class="en">Teamwork</span></li><li class="tag"><span class="pt">Gestão de eventos</span><span class="en">Event management</span></li><li class="tag"><span class="pt">Ensino</span><span class="en">Teaching</span></li><li class="tag"><span class="pt">Pensamento analítico</span><span class="en">Analytical thinking</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="block foot">
-    <svg class="ground" width="40" height="24" viewBox="0 0 40 24" aria-hidden="true">
-      <path d="M20 0v10" stroke="var(--line)" stroke-width="1.5"/>
-      <path d="M10 10h20M13 15h14M16 20h8" stroke="var(--line)" stroke-width="1.5"/>
-    </svg>
-    <p>Scan · Save · Connect</p>
-  </footer>
+  <!-- EDUCATION + LANGUAGES -->
+  <section id="formacao" class="section">
+    <div class="section-head reveal">
+      <span class="sec-num">07</span>
+      <h2><span class="pt">Formação &amp; Idiomas</span><span class="en">Education &amp; Languages</span></h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <div class="edu-grid">
+      <ul class="edu">
+        <li class="edu-item reveal">
+          <span class="edu-years">2025 — 2030</span>
+          <div>
+            <h3><span class="pt">Bacharelado em Engenharia Elétrica</span><span class="en">B.Eng. in Electrical Engineering</span></h3>
+            <p>Universidade Federal do Paraná (UFPR) · <span class="pt">em andamento, conclusão prevista em ago/2030</span><span class="en">in progress, expected Aug 2030</span></p>
+          </div>
+        </li>
+        <li class="edu-item reveal">
+          <span class="edu-years">2023 — 2025</span>
+          <div>
+            <h3><span class="pt">Inglês — LabLínguas (nível avançado)</span><span class="en">English — LabLínguas (advanced level)</span></h3>
+            <p>Universidade Estadual de Londrina (UEL) · <span class="pt">concluído</span><span class="en">completed</span></p>
+          </div>
+        </li>
+        <li class="edu-item reveal">
+          <span class="edu-years"><span class="pt">Contínuo</span><span class="en">Ongoing</span></span>
+          <div>
+            <h3><span class="pt">Cursos de IA e Software</span><span class="en">AI &amp; Software Courses</span></h3>
+            <p>freeCodeCamp · Machine Learning, Deep Learning, LLMs, Prompt Engineering, Python</p>
+          </div>
+        </li>
+        <li class="edu-item reveal">
+          <span class="edu-years">2022 — 2024</span>
+          <div>
+            <h3><span class="pt">Ensino Médio</span><span class="en">High School</span></h3>
+            <p>Colégio Bom Jesus</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="langs reveal">
+        <p class="panel-label"><span class="pt">Idiomas</span><span class="en">Languages</span></p>
+        <div class="lang">
+          <div class="lang-head"><span><span class="pt">Português</span><span class="en">Portuguese</span></span><span class="lang-level"><span class="pt">Nativo</span><span class="en">Native</span></span></div>
+          <div class="meter" style="--v:1"><i></i></div>
+        </div>
+        <div class="lang">
+          <div class="lang-head"><span><span class="pt">Inglês</span><span class="en">English</span></span><span class="lang-level"><span class="pt">Fluente</span><span class="en">Fluent</span></span></div>
+          <div class="meter" style="--v:.95"><i></i></div>
+        </div>
+        <div class="lang">
+          <div class="lang-head"><span><span class="pt">Espanhol</span><span class="en">Spanish</span></span><span class="lang-level"><span class="pt">Básico</span><span class="en">Basic</span></span></div>
+          <div class="meter" style="--v:.35"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contato" class="section contact">
+    <div class="contact-box glow reveal">
+      <p class="eyebrow"><span class="pt">Contato</span><span class="en">Contact</span></p>
+      <h2 class="contact-title"><span class="pt">Vamos construir algo juntos?</span><span class="en">Let's build something together?</span></h2>
+      <p class="contact-lead"><span class="pt">Estágios, projetos de P&amp;D, startups, IA ou só uma boa conversa sobre inovação — é só chamar.</span><span class="en">Internships, R&amp;D projects, startups, AI or just a good conversation about innovation — reach out.</span></p>
+
+      <div class="contact-grid">
+        <a class="c-item" href="tel:+5541999681966">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span><b><span class="pt">Telefone</span><span class="en">Phone</span></b>+55 41 99968-1966</span>
+        </a>
+        <a class="c-item" href="https://wa.me/5541999681966" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span><b>WhatsApp</b>+55 41 99968-1966</span>
+        </a>
+        <a class="c-item" href="mailto:joaofaria0511@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span><b><span class="pt">E-mail pessoal</span><span class="en">Personal email</span></b>joaofaria0511@gmail.com</span>
+        </a>
+        <a class="c-item" href="mailto:faria.joao@ufpr.br">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V8l8-4 8 4v13" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span><b><span class="pt">E-mail UFPR</span><span class="en">UFPR email</span></b>faria.joao@ufpr.br</span>
+        </a>
+        <a class="c-item" href="https://www.linkedin.com/in/jg-faria" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 10v7M7.5 7.5v.01M11.5 17v-4.5c0-1.2.8-2 2-2s2 .8 2 2V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span><b>LinkedIn</b>in/jg-faria</span>
+        </a>
+        <a class="c-item" href="https://lattes.cnpq.br/4387722858793241" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 7h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span><b><span class="pt">Currículo Lattes</span><span class="en">Lattes CV</span></b>lattes.cnpq.br/4387722858793241</span>
+        </a>
+        <a class="c-item" href="https://github.com/faria4" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><b>GitHub</b>github.com/faria4</span>
+        </a>
+        <a class="c-item" href="https://www.instagram.com/jg_faria" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
+          <span><b>Instagram</b>@jg_faria</span>
+        </a>
+      </div>
+
+      <div class="contact-cta">
+        <a class="btn btn-primary magnetic" href="contact.vcf" download="Joao_Guilherme_Faria.vcf">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0 3.5-3.5M8 11 4.5 7.5M2.5 13h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="pt">Salvar contato</span><span class="en">Save contact</span>
+        </a>
+        <button class="btn btn-ghost magnetic" type="button" data-print>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2.5V7h11v5H12M4 10h8v4H4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span class="pt">Baixar CV em PDF</span><span class="en">Download CV as PDF</span>
+        </button>
+      </div>
+    </div>
+  </section>
 
 </main>
+
+<footer class="foot">
+  <svg class="ground" width="40" height="24" viewBox="0 0 40 24" aria-hidden="true">
+    <path d="M20 0v10M10 10h20M13 15h14M16 20h8" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
+  <p>Scan · Save · Connect</p>
+  <p class="foot-small">© 2026 João Guilherme Queiroz de Faria · faria4.github.io/personal-card</p>
+</footer>
 
 <script src="script.js"></script>
 </body>
