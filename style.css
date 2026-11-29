@@ -496,6 +496,29 @@ main{ position: relative; z-index: 2; }
   box-shadow: 0 0 20px rgba(232,163,61,.25);
 }
 
+/* project screen: bible reader */
+.screen-bible{ display:flex; align-items:center; justify-content:center; }
+.book{ display:flex; gap: 4px; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
+.page{
+  width: 96px; height: 108px; padding: 14px 12px; display:flex; flex-direction: column; gap: 7px; position: relative;
+  background: rgba(111,184,217,.07); border: 1px solid rgba(111,184,217,.35);
+}
+.pl{ border-radius: 8px 2px 2px 8px; }
+.pr{ border-radius: 2px 8px 8px 2px; }
+.page i{ display:block; height: 4px; border-radius: 2px; background: rgba(111,184,217,.35); }
+.page i:nth-child(2n){ width: 82%; }
+.page i.hl{ width: 70%; background: var(--accent); box-shadow: 0 0 8px rgba(232,163,61,.6); }
+.chev{
+  position:absolute; right: 8px; top: 23px; font-family: var(--font-mono); font-size: 14px; line-height: 1;
+  color: var(--accent-hot); animation: chev 3.2s ease-in-out infinite;
+}
+.note{
+  display:block; height: 0; border-left: 2px solid var(--accent); border-radius: 0 3px 3px 0;
+  background: rgba(232,163,61,.12); animation: note 3.2s ease-in-out infinite;
+}
+@keyframes chev{ 0%,15%{ transform: rotate(0); } 30%,75%{ transform: rotate(90deg); } 90%,100%{ transform: rotate(0); } }
+@keyframes note{ 0%,15%{ height: 0; } 30%,75%{ height: 26px; } 90%,100%{ height: 0; } }
+
 /* project screen: code */
 .screen-code{ display:flex; align-items:center; padding: 0 22px; }
 .screen-code pre{ margin: 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: var(--text-2); }
@@ -604,7 +627,6 @@ main{ position: relative; z-index: 2; }
   .about-grid{ grid-template-columns: 1.5fr 1fr; gap: 36px; }
   .projects{ grid-template-columns: repeat(6, 1fr); }
   .project{ grid-column: span 2; }
-  .project:nth-child(4), .project:nth-child(5){ grid-column: span 3; }
   .events{ grid-template-columns: repeat(2, 1fr); align-items: start; }
   .skills{ grid-template-columns: repeat(4, 1fr); }
   .edu-grid{ grid-template-columns: 1.6fr 1fr; }
